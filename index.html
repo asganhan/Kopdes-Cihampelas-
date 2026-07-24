@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koperasi Desa Merah Putih | Desa Cihampelas</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #ce1126;
+            --white: #ffffff;
+            --gold: #d4af37;
+            --dark: #2d3436;
+            --light-gray: #f8f9fa;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--white);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--red); }
+
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-red { background: var(--red); color: white; border: 2px solid var(--red); }
+        .btn-red:hover { background: transparent; color: white; }
+        .btn-gold { border: 2px solid var(--gold); color: var(--gold); }
+        .btn-gold:hover { background: var(--gold); color: white; }
+
+        /* Tentang Kami */
+        #tentang { background: var(--white); }
+        .about-flex {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-img img { width: 100%; border-radius: 15px; box-shadow: var(--shadow); }
+
+        /* Unit Usaha Cards */
+        #unit-usaha { background: var(--light-gray); }
+        .grid-unit {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .unit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid transparent;
+        }
+        .unit-card:hover { transform: translateY(-10px); border-bottom: 4px solid var(--gold); }
+        .unit-card i { font-size: 3rem; color: var(--red); margin-bottom: 15px; }
+
+        /* Keunggulan */
+        .grid-keunggulan {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .keunggulan-item i {
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            background: var(--red);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Pengurus */
+        .grid-pengurus {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .card-pengurus {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .card-pengurus img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--gold);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--red);
+            top: 0; bottom: 0; left: 50%;
+            margin-left: -2px;
+        }
+        .t-container {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+        .t-container::after {
+            content: '';
+            position: absolute;
+            width: 20px; height: 20px;
+            right: -10px; background: var(--gold);
+            top: 15px; border-radius: 50%; z-index: 1;
+        }
+        .left { left: 0; text-align: right; }
+        .right { left: 50%; }
+        .right::after { left: -10px; }
+        .t-content {
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+
+        /* Gallery */
+        .grid-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .gallery-item img:hover { transform: scale(1.05); }
+
+        /* Stats */
+        #stats { background: var(--red); color: white; text-align: center; }
+        .grid-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .stat-item h3 { font-size: 2.5rem; color: var(--gold); }
+
+        /* Testimoni */
+        .testi-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--light-gray);
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+        }
+        .testi-item { display: none; }
+        .testi-item.active { display: block; animation: fadeIn 0.5s; }
+
+        /* FAQ */
+        .faq-container { max-width: 700px; margin: 0 auto; }
+        .faq-item {
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 20px;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.3s ease-out;
+            background: #fff;
+        }
+
+        /* Contact */
+        .grid-contact {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+        .contact-info i { color: var(--red); margin-right: 10px; }
+        .contact-item { margin-bottom: 20px; }
+        iframe { width: 100%; height: 300px; border-radius: 10px; border: 0; }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* Keyframes */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px; left: 0; width: 100%;
+                background: white; padding: 20px;
+                box-shadow: var(--shadow);
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .about-flex, .grid-contact { grid-template-columns: 1fr; }
+            .timeline::after { left: 31px; }
+            .t-container { width: 100%; padding-left: 70px; padding-right: 25px; text-align: left; }
+            .t-container::after { left: 21px; }
+            .right { left: 0%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-flag"></i> KOPERASI MERAH PUTIH
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Beranda</a></li>
+                <li><a href="#tentang">Profil</a></li>
+                <li><a href="#unit-usaha">Unit Usaha</a></li>
+                <li><a href="#pengurus">Pengurus</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <div class="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content" data-aos="zoom-in">
+            <h1>Koperasi Desa Merah Putih<br>Desa Cihampelas</h1>
+            <p>Bersama membangun ekonomi Desa Cihampelas yang mandiri, maju, dan sejahtera melalui semangat gotong royong serta usaha bersama.</p>
+            <div class="btn-group">
+                <a href="#kontak" class="btn btn-red">Bergabung Menjadi Anggota</a>
+                <a href="https://wa.me/628123456789" class="btn btn-gold">Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section id="tentang" class="section-padding">
+        <div class="container">
+            <div class="about-flex">
+                <div class="about-img" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Tentang Kami">
+                </div>
+                <div class="about-text" data-aos="fade-left">
+                    <div class="section-title" style="text-align: left;">
+                        <h2>Tentang Kami</h2>
+                        <div class="underline" style="margin: 0;"></div>
+                    </div>
+                    <p>Koperasi Desa Merah Putih Desa Cihampelas hadir sebagai pilar ekonomi kerakyatan. Kami berkomitmen untuk memberdayakan potensi lokal melalui berbagai unit usaha strategis yang dikelola secara profesional dan transparan.</p>
+                    <br>
+                    <p><strong>Visi:</strong> Menjadi koperasi terkemuka yang mensejahterakan seluruh lapisan masyarakat Desa Cihampelas.</p>
+                    <p><strong>Misi:</strong> Mengembangkan unit usaha produktif, memberikan pelayanan prima, dan menjunjung tinggi nilai gotong royong.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unit Usaha -->
+    <section id="unit-usaha" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Unit Usaha</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="grid-unit">
+                <div class="unit-card" data-aos="fade-up">
+                    <i class="fas fa-store"></i>
+                    <h3>Gerai Sembako</h3>
+                    <p>Kebutuhan pokok harga bersaing untuk anggota.</p>
+                </div>
+                <div class="unit-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Simpan Pinjam</h3>
+                    <p>Layanan keuangan amanah dan terjangkau.</p>
+                </div>
+                <div class="unit-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Pertanian</h3>
+                    <p>Penyediaan bibit dan sarana produksi tani.</p>
+                </div>
+                <div class="unit-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-cow"></i>
+                    <h3>Peternakan</h3>
+                    <p>Pengelolaan ternak komunal desa.</p>
+                </div>
+                <div class="unit-card" data-aos="fade-up">
+                    <i class="fas fa-users"></i>
+                    <h3>UMKM</h3>
+                    <p>Pendampingan produk kreatif lokal.</p>
+                </div>
+                <div class="unit-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Layanan Digital</h3>
+                    <p>Pembayaran PPOB, Pulsa, dan Token.</p>
+                </div>
+                <div class="unit-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-truck-loading"></i>
+                    <h3>Distribusi Pupuk</h3>
+                    <p>Penyaluran pupuk subsidi dan non-subsidi.</p>
+                </div>
+                <div class="unit-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Agen Pembayaran</h3>
+                    <p>Mitra resmi transaksi perbankan desa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Keunggulan Kami</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="grid-keunggulan">
+                <div class="keunggulan-item" data-aos="zoom-in">
+                    <i class="fas fa-eye"></i>
+                    <h4>Transparan</h4>
+                </div>
+                <div class="keunggulan-item" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Aman</h4>
+                </div>
+                <div class="keunggulan-item" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>Profesional</h4>
+                </div>
+                <div class="keunggulan-item" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fas fa-fingerprint"></i>
+                    <h4>Digital</h4>
+                </div>
+                <div class="keunggulan-item" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fas fa-hands-helping"></i>
+                    <h4>Gotong Royong</h4>
+                </div>
+                <div class="keunggulan-item" data-aos="zoom-in" data-aos-delay="500">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Menguntungkan</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistik -->
+    <section id="stats" class="section-padding">
+        <div class="container">
+            <div class="grid-stats">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="500">0</h3>
+                    <p>Jumlah Anggota</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="8">0</h3>
+                    <p>Unit Usaha</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="250">0</h3>
+                    <p>Juta Omzet/Bulan</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p>Mitra Kerja</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Struktur Pengurus -->
+    <section id="pengurus" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Struktur Pengurus</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="grid-pengurus">
+                <div class="card-pengurus" data-aos="fade-up">
+                    <img src="https://i.pravatar.cc/150?u=1" alt="Ketua">
+                    <h4>Nama Ketua</h4>
+                    <p style="color: var(--red);">Ketua</p>
+                </div>
+                <div class="card-pengurus" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://i.pravatar.cc/150?u=2" alt="Sekretaris">
+                    <h4>Nama Sekretaris</h4>
+                    <p style="color: var(--red);">Sekretaris</p>
+                </div>
+                <div class="card-pengurus" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://i.pravatar.cc/150?u=3" alt="Bendahara">
+                    <h4>Nama Bendahara</h4>
+                    <p style="color: var(--red);">Bendahara</p>
+                </div>
+                <div class="card-pengurus" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://i.pravatar.cc/150?u=4" alt="Pengawas">
+                    <h4>Nama Pengawas</h4>
+                    <p style="color: var(--red);">Pengawas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Kerja Timeline -->
+    <section id="program" class="section-padding" style="background: var(--light-gray);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Program Kerja</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="timeline">
+                <div class="t-container left" data-aos="fade-right">
+                    <div class="t-content">
+                        <h4>2023 - Pembentukan</h4>
+                        <p>Inisiasi dan legalitas Koperasi Desa Merah Putih.</p>
+                    </div>
+                </div>
+                <div class="t-container right" data-aos="fade-left">
+                    <div class="t-content">
+                        <h4>2023 - Rekrutmen</h4>
+                        <p>Sosialisasi dan pendaftaran anggota tahap pertama.</p>
+                    </div>
+                </div>
+                <div class="t-container left" data-aos="fade-right">
+                    <div class="t-content">
+                        <h4>2024 - Gerai Fisik</h4>
+                        <p>Pembukaan Gerai Sembako dan Kantor Layanan.</p>
+                    </div>
+                </div>
+                <div class="t-container right" data-aos="fade-left">
+                    <div class="t-content">
+                        <h4>2024 - Digitalisasi</h4>
+                        <p>Implementasi aplikasi koperasi digital bagi anggota.</p>
+                    </div>
+                </div>
+                <div class="t-container left" data-aos="fade-right">
+                    <div class="t-content">
+                        <h4>2025 - Ekspansi</h4>
+                        <p>Pengembangan unit Peternakan dan Ekspor UMKM.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeri Kegiatan</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="grid-gallery">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Galeri 1"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Galeri 2"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Galeri 3"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Galeri 4"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Galeri 5"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Galeri 6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section class="section-padding" style="background: var(--light-gray);">
+        <div class="container">
+            <div class="testi-container">
+                <div class="testi-item active">
+                    <p>"Koperasi ini sangat membantu permodalan warung saya. Prosesnya cepat dan transparan."</p>
+                    <br><strong>- Ibu Siti, Pelaku UMKM</strong>
+                </div>
+                <div class="testi-item">
+                    <p>"Harga pupuk di koperasi jauh lebih stabil dibandingkan tengkulak. Petani sangat terbantu."</p>
+                    <br><strong>- Pak Bambang, Petani</strong>
+                </div>
+                <div class="testi-item">
+                    <p>"Sangat bangga punya koperasi desa yang modern. Bayar listrik dan pulsa jadi lebih mudah."</p>
+                    <br><strong>- Asep, Warga Desa</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pertanyaan Umum (FAQ)</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">Bagaimana cara menjadi anggota? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>Datang ke sekretariat dengan membawa KTP Desa Cihampelas dan mengisi formulir pendaftaran.</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Berapa besaran simpanan pokok? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>Simpanan pokok sebesar Rp 100.000 (sekali bayar) dan simpanan wajib Rp 20.000 per bulan.</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Kapan pembagian SHU dilakukan? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>Sisa Hasil Usaha (SHU) dibagikan setahun sekali setelah pelaksanaan Rapat Anggota Tahunan (RAT).</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="section-padding" style="background: var(--light-gray);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kontak Kami</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="grid-contact">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Jl. Raya Cihampelas No. 123, Desa Cihampelas, Bandung Barat</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>(022) 1234-5678</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@merahputihcihampelas.id</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>0812-3456-7890</span>
+                    </div>
+                </div>
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.5539420456573!2d107.5144!3d-6.9438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e54366e4a6bb%3A0x67341852654d0092!2sCihampelas%2C%20Cililin%2C%20West%20Bandung%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1620000000000" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Koperasi Desa Merah Putih Desa Cihampelas. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const answer = item.querySelector('.faq-answer');
+                const isOpen = answer.style.maxHeight !== '0px' && answer.style.maxHeight !== '';
+                
+                // Close all other answers
+                document.querySelectorAll('.faq-answer').forEach(ans => ans.style.maxHeight = '0px');
+                
+                // Toggle current
+                answer.style.maxHeight = isOpen ? '0px' : answer.scrollHeight + 'px';
+            });
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        const observerOptions = { threshold: 0.5 };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const counter = entry.target;
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target');
+                        const count = +counter.innerText;
+                        const inc = target / speed;
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 10);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Testimonial Carousel
+        let currentTesti = 0;
+        const testimonials = document.querySelectorAll('.testi-item');
+        setInterval(() => {
+            testimonials[currentTesti].classList.remove('active');
+            currentTesti = (currentTesti + 1) % testimonials.length;
+            testimonials[currentTesti].classList.add('active');
+        }, 5000);
+    </script>
+</body>
+</html>
